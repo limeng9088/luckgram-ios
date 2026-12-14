@@ -155,6 +155,7 @@ public enum LuckgramAIWritingFeatures {
         self.registerDebugDemo()
         // ---- other features register here (20 AI reply, 24 AI post) ----
         LuckgramAIWriting.register(LuckgramAIReply.menuItem)
+        LuckgramAIWriting.register(LuckgramAIAdvisor.menuItem)
         LuckgramAIWriting.register(LuckgramAIPost.menuItem)
     }
 

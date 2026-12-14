@@ -34,6 +34,15 @@ public final class LuckgramDoubleBottomState {
         self.changesPipe.putNext(Void())
     }
 
+    /// The app's root folder (the one holding the `account-*` folders), once configured.
+    public var configuredRootPath: String? {
+        self.lock.lock()
+        defer {
+            self.lock.unlock()
+        }
+        return self.rootPath
+    }
+
     public var changes: Signal<Void, NoError> {
         return self.changesPipe.signal() |> deliverOnMainQueue
     }
