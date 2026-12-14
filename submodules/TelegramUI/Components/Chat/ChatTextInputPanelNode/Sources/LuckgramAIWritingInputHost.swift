@@ -120,6 +120,13 @@ final class LuckgramAIWritingInputHost: LuckgramAIWritingHost, LuckgramAIWriting
         }
     }
 
+    var isComposingNewMessage: Bool {
+        guard let state = self.interfaceState?.interfaceState else {
+            return false
+        }
+        return state.editMessage == nil && state.mediaDraftState == nil
+    }
+
     func showMenu() {
         guard let menu = LuckgramAIWriting.makeMenu(host: self) else {
             return
