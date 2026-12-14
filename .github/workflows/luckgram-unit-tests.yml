@@ -50,6 +50,7 @@ jobs:
           TelegramCore|submodules/TelegramCore/Sources/Luckgram/LuckgramTranslateCache.swift|submodules/TelegramCore/Tests/Luckgram/LuckgramTranslateCacheTests.swift
           TelegramCore|submodules/TelegramCore/Sources/Luckgram/LuckgramTranslateInLogic.swift|submodules/TelegramCore/Tests/Luckgram/LuckgramTranslateInLogicTests.swift
           LuckgramUI|submodules/LuckgramUI/Sources/Writing/LuckgramAIWritingEntities.swift|submodules/LuckgramUI/Tests/LuckgramAIWritingEntitiesTests.swift
+          LuckgramUI|submodules/LuckgramUI/Sources/Writing/LuckgramAIAdvisorLogic.swift|submodules/LuckgramUI/Tests/LuckgramAIAdvisorLogicTests.swift
           LuckgramUI|submodules/LuckgramUI/Sources/Onboarding/LuckgramWelcomeLogic.swift|submodules/LuckgramUI/Tests/LuckgramWelcomeLogicTests.swift
           LuckgramUI|submodules/LuckgramUI/Sources/Onboarding/LuckgramFolderOfferLogic.swift|submodules/LuckgramUI/Tests/LuckgramFolderOfferLogicTests.swift
           LuckgramUI|submodules/LuckgramUI/Sources/Diag/LuckgramDiagLogic.swift|submodules/LuckgramUI/Tests/LuckgramDiagLogicTests.swift
