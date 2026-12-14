@@ -32,7 +32,7 @@ public enum LuckgramFeatures {
     public static let aiReply = "ai_reply"
     /// spec 24
     public static let aiPost = "ai_post"
-    /// "关系军师" in the ✦ menu and its per-chat memory (same keys as Android and desktop).
+    /// "狗头军师" in the ✦ menu and its per-chat portraits (same keys as Android and desktop).
     public static let aiAdvisor = "ai_advisor"
     public static let aiAdvisorMemory = "ai_advisor_memory"
     /// spec 18
@@ -181,11 +181,11 @@ public enum LuckgramFeatures {
             title: ("AI 回复", "AI reply"),
             description: ("✦ 菜单里的「帮我回复」：根据对话和草稿给出 3 条候选", "\"Help me reply\" in the ✦ menu: 3 suggestions from the chat and your draft")))
         add(.toggle(LuckgramFeatures.aiAdvisor, group: .ai, default: true,
-            title: ("关系军师", "Relationship advisor"),
-            description: ("✦ 菜单里的「关系军师」：看懂你和对方的聊天，给出判断和 3 条可发送的回复", "\"Relationship advisor\" in the ✦ menu: reads the chat, tells you where things stand, 3 replies")))
+            title: ("狗头军师", "Relationship advisor"),
+            description: ("✦ 菜单里的「狗头军师」：按开源技能「狗头军师」的流程和知识库分析这段聊天，给出建议和可直接发送或填入的回复", "\"Relationship advisor\" in the ✦ menu: analyses the chat by the open-source goutoujunshi skill and its references, with advice and replies to send or use")))
         add(.toggle(LuckgramFeatures.aiAdvisorMemory, group: .ai, default: false,
-            title: ("关系军师的记忆", "Advisor memory"),
-            description: ("为每个聊天记住一句关系备注，下次不用重讲；只存在这台手机，面板里可随时「忘记」，关闭开关会全部删除", "Keeps one line about each chat's relationship for next time; stored on this phone only, \"Forget\" in the panel, turning this off deletes them all")))
+            title: ("狗头军师的画像", "Advisor profiles"),
+            description: ("为每个聊天对象保存画像：你自己写的，加上军师每次分析后自动补充和修正的；只存在这台手机，面板里可查看、撤销、清空，关闭开关会全部删除", "Keeps a profile of each person: what you wrote plus what the advisor adds after every analysis; stored on this phone only, you can see, undo and clear it in the panel, turning this off deletes them all")))
         add(.toggle(LuckgramFeatures.freeTranscribe, group: .ai, default: true,
             title: ("免费语音转文字", "Free voice-to-text"),
             description: ("不需要会员，把语音消息和圆形视频转成文字", "Transcribe voice and video messages without Premium")))

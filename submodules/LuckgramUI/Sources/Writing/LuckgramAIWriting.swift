@@ -27,6 +27,9 @@ public protocol LuckgramAIWritingHost: AnyObject {
     /// Sends `text` to the chat the way the user would from the field (as the channel when posting
     /// in a channel); with `schedule`, Telegram's schedule picker opens first.
     func send(_ text: String, schedule: Bool)
+    /// False while the field edits an old message or holds a recording: `send` would save or
+    /// send that instead of a new message.
+    var isComposingNewMessage: Bool { get }
 }
 
 /// Extension points of AI writing (spec 21 需求 6), for 20 (AI reply) and 24 (AI post). Those
