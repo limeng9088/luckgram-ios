@@ -25,6 +25,8 @@ import UIKit
 /// | voice input   | `FFC18CFF` | `FF8E4FE8` |
 /// | AI writing    | `FFF58AE0` | `FFB04CF0` |
 /// | translate     | `FF5CCBF5` | `FF1E9BD6` |
+/// | emoji         | `FFFF8FB8` | `FFE8478A` |
+/// | CiCy          | `FF7C8AA5` | `FF46546E` |
 public enum LuckgramPlusPanelColors {
     public static let dimmedAlpha: CGFloat = 0.4
 
@@ -46,6 +48,7 @@ public enum LuckgramPlusPanelColors {
         case .dictation: pair = (0xFFC18CFF, 0xFF8E4FE8)
         case .aiWriting: pair = (0xFFF58AE0, 0xFFB04CF0)
         case .translate: pair = (0xFF5CCBF5, 0xFF1E9BD6)
+        case .cicy: pair = (0xFF7C8AA5, 0xFF46546E)
         }
         return (color(pair.0), color(pair.1))
     }

@@ -6982,7 +6982,7 @@ public class ChatTextInputPanelNode: ChatInputPanelNode, ASEditableTextNodeDeleg
             // specs#104 §1: switch 「发送翻译」 on for this chat (or change / turn it off)
             let _ = hasText
             self.luckgramOpenSendTranslate()
-        case .gallery, .camera, .file, .location, .contact, .poll:
+        case .gallery, .camera, .file, .location, .contact, .poll, .cicy:
             break
         }
     }

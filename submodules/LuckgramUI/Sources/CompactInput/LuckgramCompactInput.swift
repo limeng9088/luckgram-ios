@@ -44,6 +44,8 @@ public enum LuckgramPlusAction: CaseIterable {
     case dictation
     case aiWriting
     case translate
+    /// spec 34: the CiCy web app.
+    case cicy
 
     public var title: String {
         switch self {
@@ -58,6 +60,7 @@ public enum LuckgramPlusAction: CaseIterable {
         case .dictation: return LuckgramStrings.pick("语音输入", "Voice input")
         case .aiWriting: return LuckgramStrings.pick("AI 写作", "AI writing")
         case .translate: return LuckgramStrings.pick("翻译", "Translate")
+        case .cicy: return "CiCy"
         }
     }
 
@@ -74,6 +77,20 @@ public enum LuckgramPlusAction: CaseIterable {
         case .dictation: return "waveform.and.mic"
         case .aiWriting: return "sparkles"
         case .translate: return "character.bubble"
+        case .cicy: return "desktopcomputer"
         }
+    }
+}
+
+/// Luckgram spec 34: 「CiCy」 in the 「+」 panel opens the CiCy web app (the web build of cicy-mobile)
+/// in the in-app browser: sign in to CiCy, see your machines, chat with their agents. Nothing from
+/// Telegram is passed to the page; it keeps its own sign-in in the browser's storage.
+/// Keep the key and the address in sync with Android (`LuckgramCicy`) and desktop (`Luckgram::Cicy`).
+public enum LuckgramCicy {
+    public static let featureKey = "cicy"
+    public static let url = "https://m.cicy-ai.com/"
+
+    public static var isEnabled: Bool {
+        return LuckgramSettings.shared.isEnabled(featureKey)
     }
 }
