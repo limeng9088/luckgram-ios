@@ -3,6 +3,7 @@ import UIKit
 import Display
 import ChatPresentationInterfaceState
 import AttachmentUI
+import BrowserUI
 import LuckgramUI
 
 extension ChatControllerImpl {
@@ -29,7 +30,20 @@ extension ChatControllerImpl {
             self.luckgramOpenAttachmentTab(.poll)
         case .emoji, .quickReplies, .dictation, .aiWriting, .translate:
             self.chatDisplayNode.textInputPanelNode?.luckgramPerformPlusAction(action)
+        case .cicy:
+            self.luckgramOpenCicy()
         }
+    }
+
+    /// spec 34: the CiCy web app in the in-app browser, whatever the "open links in" setting is.
+    private func luckgramOpenCicy() {
+        guard let navigationController = self.effectiveNavigationController else {
+            return
+        }
+        self.luckgramClosePlusPanel()
+        self.chatDisplayNode.dismissInput()
+        let controller = BrowserScreen(context: self.context, subject: .webPage(url: LuckgramCicy.url))
+        navigationController.pushViewController(controller)
     }
 
     private func luckgramOpenAttachmentTab(_ button: AttachmentButtonType) {

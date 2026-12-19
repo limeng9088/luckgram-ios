@@ -142,6 +142,10 @@ final class LuckgramPlusPanelInputNode: ChatInputNode, UIScrollViewDelegate {
                 result.append(Item(action: .translate, dimmed: false))
             }
         }
+        // spec 34: opens a page, so it is there whatever may be sent in this chat
+        if LuckgramCicy.isEnabled {
+            result.append(Item(action: .cicy, dimmed: false))
+        }
         return result
     }
 
