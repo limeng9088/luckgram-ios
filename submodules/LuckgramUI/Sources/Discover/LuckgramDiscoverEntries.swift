@@ -43,6 +43,17 @@ public enum LuckgramDiscoverEntries {
             colorBottom: UIColor(rgb: 0xE6862E),
             isEnabled: { LuckgramNearby.isFeatureEnabled },
             make: { luckgramNearbyController(context: $0) }
+        ),
+        // spec 34: the CiCy web app in the in-app browser, the last row
+        LuckgramDiscoverEntry(
+            featureKey: LuckgramCicy.featureKey,
+            title: { "CiCy" },
+            subtitle: { LuckgramStrings.pick("查看自己的电脑，和上面的智能体对话", "Your machines and the agents on them") },
+            iconName: "Chat/Context Menu/Bots",
+            colorTop: UIColor(rgb: 0x7C8AA5),
+            colorBottom: UIColor(rgb: 0x46546E),
+            isEnabled: { LuckgramCicy.isEnabled && LuckgramCicy.makeController != nil },
+            make: { LuckgramCicy.makeController?($0) ?? ViewController(navigationBarPresentationData: nil) }
         )
     ]
 
