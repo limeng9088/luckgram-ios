@@ -1,5 +1,7 @@
 import Foundation
 import UIKit
+import Display
+import AccountContext
 
 /// Luckgram specs#94: WeChat-style input bar. When on, the paperclip becomes 「+」 and the Luckgram
 /// input buttons (quick replies, voice input, AI writing, translate) move into the 「+」 panel that
@@ -82,7 +84,7 @@ public enum LuckgramPlusAction: CaseIterable {
     }
 }
 
-/// Luckgram spec 34: 「CiCy」 in the 「+」 panel opens the CiCy web app (the web build of cicy-mobile)
+/// Luckgram spec 34: 「CiCy」 on the Discover tab opens the CiCy web app (the web build of cicy-mobile)
 /// in the in-app browser: sign in to CiCy, see your machines, chat with their agents. Nothing from
 /// Telegram is passed to the page; it keeps its own sign-in in the browser's storage.
 /// Keep the key and the address in sync with Android (`LuckgramCicy`) and desktop (`Luckgram::Cicy`).
@@ -93,4 +95,8 @@ public enum LuckgramCicy {
     public static var isEnabled: Bool {
         return LuckgramSettings.shared.isEnabled(featureKey)
     }
+
+    /// Builds the in-app browser on `url`. Set by TelegramUI (`TelegramRootController`): the
+    /// browser lives in BrowserUI, which this module cannot depend on.
+    public static var makeController: ((AccountContext) -> ViewController)?
 }

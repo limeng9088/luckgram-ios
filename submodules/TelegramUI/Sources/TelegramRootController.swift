@@ -28,6 +28,7 @@ import TextFormat
 import MediaEditor
 import PeerInfoScreen
 import LuckgramUI
+import BrowserUI
 import PeerInfoStoryGridScreen
 import ShareWithPeersScreen
 import ChatEmptyNode
@@ -220,6 +221,10 @@ public final class TelegramRootController: NavigationController, TelegramRootCon
         
         // Luckgram 27: tabs are Chats, Contacts, Discover, Profile. The calls tab is gone (Recent Calls
         // stays in Settings); Settings is pushed from the Profile tab.
+        // spec 34: the Discover row 「CiCy」 opens the in-app browser, which LuckgramUI cannot build itself
+        LuckgramCicy.makeController = { context in
+            return BrowserScreen(context: context, subject: .webPage(url: LuckgramCicy.url))
+        }
         let discoverController = LuckgramUI.luckgramDiscoverController(context: self.context)
         let profileController = PeerInfoScreenImpl(context: self.context, updatedPresentationData: nil, peerId: self.context.account.peerId, avatarInitiallyExpanded: false, isOpenedFromChat: false, reactionSourceMessageId: nil, callMessages: [], isMyProfile: true)
         profileController.parentController = self

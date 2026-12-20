@@ -200,7 +200,7 @@ public enum LuckgramFeatures {
             description: ("未读多时一键总结要点，点引用跳回原消息，还能就这些消息提问", "Summarize many unread messages, jump to the source, ask about them")))
         add(.toggle(LuckgramCicy.featureKey, group: .ai, default: false,
             title: ("CiCy 智能体", "CiCy agents"),
-            description: ("「+」面板里的「CiCy」：登录 CiCy 后查看自己的电脑，和上面的智能体对话（需开启精简输入栏）", "\"CiCy\" in the \"+\" panel: sign in to CiCy, see your computers and chat with their agents (needs the compact input bar)")))
+            description: ("「发现」页里的「CiCy」：登录 CiCy 后查看自己的电脑，和上面的智能体对话", "\"CiCy\" on the Discover tab: sign in to CiCy, see your computers and chat with their agents")))
 
         // ---- 调试 / Debug (debug builds or unlocked debug tools only)
         add(.toggle(LuckgramFeatures.debugDemo, group: .debug, default: false,
